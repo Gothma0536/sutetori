@@ -12,6 +12,8 @@
 - [中古購入チェックリスト](https://sutetori.gothamvisuals.jp/used-checklist/): 中古の3兄弟を買うときの確認ポイント
 - [給油記録テンプレ](https://sutetori.gothamvisuals.jp/fuel-log/): 燃費・維持費の記録テンプレートと開発中の記録アプリ
 - [このサイトについて](https://sutetori.gothamvisuals.jp/about/): 非公式サイトであること、免責、運営者情報
+- [ステトリ掲示板](https://sutetori.gothamvisuals.jp/board/): オーナー同士の掲示板（納車・購入の相談／警告灯・トラブルの相談／ふだんの使い方・雑談／ディーラー・整備工場の口コミ）。書き込みは投稿者個人の意見・体験
+- 店舗ごとの口コミ（https://sutetori.gothamvisuals.jp/dealers/<店舗ID>/）: ディーラー一覧の各店舗について、利用者が★評価つきの口コミを投稿できるページ
 
 ## 注意
 - 数値は公式諸元・取扱説明書など出典を確認できたものだけを掲載しています。最新情報は各ブランド公式サイトで確認してください。
