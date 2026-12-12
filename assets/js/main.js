@@ -1,43 +1,39 @@
 // ステトリ: 軽量な補助スクリプト（表示の補助のみ。なくても全コンテンツが読める設計）
 (function () {
-  document.documentElement.classList.add('js');
+  var root = document.documentElement;
+  root.classList.add('js');
 
-  // 横スクロール可能な表に、右端のシャドウで「スクロールできる」ことを示す
+  // 横スクロールが残る表（PC幅で列が多い場合）に、右端の影で「続きがある」ことを示す
   document.querySelectorAll('.table-scroll').forEach(function (el) {
     function update() {
       var max = el.scrollWidth - el.clientWidth;
-      el.style.boxShadow = (max > 4 && el.scrollLeft < max - 4)
-        ? 'inset -18px 0 14px -14px rgba(20,41,79,.35)' : 'none';
+      el.style.boxShadow = (max > 4 && el.scrollLeft < max - 4) ? 'inset -18px 0 14px -14px rgba(15,35,80,.3)' : '';
     }
     el.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
   });
 
-  // ハンバーガーメニュー（スマホ）
+  // ハンバーガーメニュー（スマホ・タブレット）
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('global-nav');
   if (toggle && nav) {
+    var mq = window.matchMedia('(max-width: 1099px)');
     function setOpen(open) {
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     }
-    toggle.addEventListener('click', function () {
-      setOpen(!nav.classList.contains('open'));
-    });
-    nav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setOpen(false);
-    });
+    toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
     document.addEventListener('click', function (e) {
       if (nav.classList.contains('open') && !e.target.closest('.site-header')) setOpen(false);
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); toggle.focus(); }
     });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 860) setOpen(false);
-    });
+    var onChange = function () { if (!mq.matches) setOpen(false); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange); else mq.addListener(onChange);
   }
 
   // ディーラー一覧の絞り込み（ブランド／都道府県）
@@ -46,32 +42,27 @@
   if (brandSel && prefSel) {
     var sections = Array.prototype.slice.call(document.querySelectorAll('.dl-brand'));
     var countEl = document.getElementById('dl-count');
-    // 都道府県セレクトの選択肢を、掲載データから生成する
-    var prefs = [];
-    document.querySelectorAll('.dl-pref').forEach(function (g) {
-      if (prefs.indexOf(g.getAttribute('data-pref')) === -1) prefs.push(g.getAttribute('data-pref'));
-    });
-    prefs.forEach(function (p) {
-      var o = document.createElement('option');
-      o.value = p; o.textContent = p;
-      prefSel.appendChild(o);
-    });
+    var emptyEl = document.getElementById('dl-empty');
+    var total = countEl ? countEl.getAttribute('data-total') : '';
     function apply() {
       var b = brandSel.value, p = prefSel.value, shown = 0;
       sections.forEach(function (sec) {
-        var secShown = 0;
+        var secShown = 0, brandOk = (b === 'all' || sec.getAttribute('data-brand') === b);
         sec.querySelectorAll('.dl-pref').forEach(function (g) {
-          var ok = (b === 'all' || sec.getAttribute('data-brand') === b) &&
-                   (p === 'all' || g.getAttribute('data-pref') === p);
-          g.style.display = ok ? '' : 'none';
+          var ok = brandOk && (p === 'all' || g.getAttribute('data-pref') === p);
+          g.hidden = !ok;
           if (ok) secShown += g.querySelectorAll('.dl-item').length;
         });
-        sec.style.display = secShown ? '' : 'none';
+        var idx = sec.querySelector('.dl-index');
+        if (idx) idx.hidden = (p !== 'all');
+        sec.hidden = !secShown;
         shown += secShown;
       });
-      if (countEl) countEl.textContent = '全' + countEl.getAttribute('data-total') + '件中 ' + shown + '件を表示';
+      if (countEl) countEl.textContent = (b === 'all' && p === 'all') ? '全' + total + '件を表示しています。' : '全' + total + '件中 ' + shown + '件を表示しています。';
+      if (emptyEl) emptyEl.style.display = shown ? 'none' : 'block';
     }
     brandSel.addEventListener('change', apply);
     prefSel.addEventListener('change', apply);
+    apply();
   }
 })();
