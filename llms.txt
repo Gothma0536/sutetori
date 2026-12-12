@@ -1,0 +1,16 @@
+# ステトリ（ステランティス・トリオ）
+
+> ステランティス3兄弟（ベルランゴ／リフター／ドブロ）オーナーの非公式手帖。ベルランゴ／リフター／ドブロのオーナー向け非公式データベース。メーカー公式とは無関係のファンサイトです。
+
+## 主なコンテンツ
+- [3兄弟比較](https://sutetori.gothamvisuals.jp/compare/): ベルランゴ／リフター／ドブロの日本仕様の価格・サイズ・諸元の比較
+- [消耗品スペック表](https://sutetori.gothamvisuals.jp/specs/): エンジンオイル規格（0W-30）と交換時期、タイヤサイズ、AdBlueタンク容量（約17L）
+- [警告灯・メッセージ辞典](https://sutetori.gothamvisuals.jp/warning-lights/): AdBlue警告灯、DPF警告灯など警告灯の意味と緊急度
+- [AdBlueスポットDB](https://sutetori.gothamvisuals.jp/adblue/): AdBlue（尿素水）が買える・入れられる店の一覧（未確認情報を含む。訪問前に店舗へ確認を）
+- [リコール速報](https://sutetori.gothamvisuals.jp/recalls/): 3兄弟のリコール届出情報（2026年6月: コモンレール 1,001台／2026年10月: メーター表示 1,798台）
+- [中古購入チェックリスト](https://sutetori.gothamvisuals.jp/used-checklist/): 中古の3兄弟を買うときの確認ポイント
+- [給油記録テンプレ](https://sutetori.gothamvisuals.jp/fuel-log/): 燃費・維持費の記録テンプレートと開発中の記録アプリ
+- [このサイトについて](https://sutetori.gothamvisuals.jp/about/): 非公式サイトであること、免責、運営者情報
+
+## 注意
+- 数値は公式諸元・取扱説明書など出典を確認できたものだけを掲載しています。最新情報は各ブランド公式サイトで確認してください。

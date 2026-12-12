@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-label="3兄弟のバンのイラスト">
+  <rect x="0" y="196" width="640" height="4" rx="2" fill="#E9DFCE"/>
+  <!-- van template x offsets: 30, 230, 430 -->
+  <g>
+    <path d="M52 196 v-78 q0-10 10-10 h78 q8 0 13 6 l20 26 q3 4 9 4 h6 q10 0 10 10 v42 z" fill="#D2541E"/>
+    <rect x="64" y="120" width="52" height="34" rx="4" fill="#BFE0E5"/>
+    <path d="M124 120 h24 q4 0 7 3 l13 17 h-44 z" fill="#BFE0E5"/>
+    <rect x="120" y="120" width="4" height="76" fill="#A93F13" opacity=".45"/>
+    <circle cx="86" cy="196" r="15" fill="#33302A"/><circle cx="86" cy="196" r="6.5" fill="#E9DFCE"/>
+    <circle cx="168" cy="196" r="15" fill="#33302A"/><circle cx="168" cy="196" r="6.5" fill="#E9DFCE"/>
+    <text x="124" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#574F43">ベルランゴ</text>
+  </g>
+  <g>
+    <path d="M252 196 v-78 q0-10 10-10 h78 q8 0 13 6 l20 26 q3 4 9 4 h6 q10 0 10 10 v42 z" fill="#1F6E6B"/>
+    <rect x="264" y="120" width="52" height="34" rx="4" fill="#D8EDDF"/>
+    <path d="M324 120 h24 q4 0 7 3 l13 17 h-44 z" fill="#D8EDDF"/>
+    <rect x="320" y="120" width="4" height="76" fill="#175654" opacity=".45"/>
+    <circle cx="286" cy="196" r="15" fill="#33302A"/><circle cx="286" cy="196" r="6.5" fill="#E9DFCE"/>
+    <circle cx="368" cy="196" r="15" fill="#33302A"/><circle cx="368" cy="196" r="6.5" fill="#E9DFCE"/>
+    <text x="324" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#574F43">リフター</text>
+  </g>
+  <g>
+    <path d="M452 196 v-78 q0-10 10-10 h78 q8 0 13 6 l20 26 q3 4 9 4 h6 q10 0 10 10 v42 z" fill="#C99A2E"/>
+    <rect x="464" y="120" width="52" height="34" rx="4" fill="#F3E5C0"/>
+    <path d="M524 120 h24 q4 0 7 3 l13 17 h-44 z" fill="#F3E5C0"/>
+    <rect x="520" y="120" width="4" height="76" fill="#9A6A00" opacity=".4"/>
+    <circle cx="486" cy="196" r="15" fill="#33302A"/><circle cx="486" cy="196" r="6.5" fill="#E9DFCE"/>
+    <circle cx="568" cy="196" r="15" fill="#33302A"/><circle cx="568" cy="196" r="6.5" fill="#E9DFCE"/>
+    <text x="524" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#574F43">ドブロ</text>
+  </g>
+</svg>
