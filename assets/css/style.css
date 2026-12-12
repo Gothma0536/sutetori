@@ -204,3 +204,8 @@ span.dl-name{color:var(--ink)}
   body::before,.hero::before,.hero-art img{animation:none}
   .card,.main-nav,.nav-toggle .bars i{transition:none}
 }
+/* catchphrase (hero) */
+.hero h1.catch{font-size:clamp(30px,5vw,44px);line-height:1.45;color:var(--bleu-dark);margin:0 0 8px}
+.catch-accent{color:var(--bleu)}
+.catch-fr{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15.5px;letter-spacing:.03em;color:var(--rouge);margin:0 0 18px}
+.hero-lead{font-size:17.5px;font-weight:700;line-height:1.7;margin:0 0 10px}
