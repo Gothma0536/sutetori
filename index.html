@@ -30,15 +30,17 @@
 <header class="site-header">
 <div class="header-inner">
 <a class="logo" href="./">
-<svg width="44" height="30" viewBox="0 0 66 44" aria-hidden="true"><path d="M6 36 V16 q0-5 5-5 h30 q4 0 6 3 l8 10 q2 2 5 2 h1 q5 0 5 5 v5 h-7 a9 9 0 0 0-18 0 H24 a9 9 0 0 0-18 0 z" fill="#D2541E"/><circle cx="15" cy="36" r="4.6" fill="#33302A"/><circle cx="50" cy="36" r="4.6" fill="#33302A"/><rect x="12" y="16" width="18" height="11" rx="2" fill="#BFE0E5"/></svg>
+<svg width="44" height="30" viewBox="0 0 66 44" aria-hidden="true"><path d="M6 36 V16 q0-5 5-5 h30 q4 0 6 3 l8 10 q2 2 5 2 h1 q5 0 5 5 v5 h-7 a9 9 0 0 0-18 0 H24 a9 9 0 0 0-18 0 z" fill="#1E3D73"/><circle cx="15" cy="36" r="4.6" fill="#1D1A16"/><circle cx="50" cy="36" r="4.6" fill="#1D1A16"/><rect x="12" y="16" width="18" height="11" rx="2" fill="#D8E6F5"/><rect x="34" y="30" width="26" height="3" fill="#BC1030"/></svg>
 <span><span class="logo-name">ステトリ</span><br><span class="logo-sub">ベルランゴ／リフター／ドブロ オーナーの非公式手帖</span></span>
 </a>
-<nav class="main-nav" aria-label="メインメニュー"><ul>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>メニュー</button>
+<nav class="main-nav" id="global-nav" aria-label="メインメニュー"><ul>
 <li><a href="." aria-current="page">トップ</a></li>
 <li><a href="compare/">3兄弟比較</a></li>
 <li><a href="specs/">スペック表</a></li>
 <li><a href="warning-lights/">警告灯辞典</a></li>
 <li><a href="adblue/">AdBlueスポットDB</a></li>
+<li><a href="dealers/">ディーラー一覧</a></li>
 <li><a href="recalls/">リコール速報</a></li>
 <li><a href="used-checklist/">中古チェック</a></li>
 <li><a href="fuel-log/">給油テンプレ</a></li>
@@ -51,6 +53,7 @@
 <span class="unofficial-badge">非公式ファンサイトです（メーカー公式サイトではありません）</span>
 <div class="hero-grid">
 <div>
+<p class="eyebrow">LES TROIS FRÈRES</p>
 <h1><span class="site-name">ステトリ</span>は、ディーゼルの箱バン3兄弟を<br>安く・壊さず・長く乗るための手帖です。</h1>
 <p class="tagline">ステランティス3兄弟（ベルランゴ／リフター／ドブロ）オーナーの非公式手帖。共通プラットフォームを持つ3車だから、消耗品も、警告灯の意味も、AdBlueの買える店も、まとめて調べられます。</p>
 <p>運営者自身がオーナーとして調べた「公式情報の置き場」です。掲示板ではなく、検索してすぐ答えに届くデータベースを目指しています。</p>
@@ -67,6 +70,7 @@
 <div class="card"><h3><a href="specs/">消耗品スペック表</a></h3><p>エンジンオイルの規格と交換時期、タイヤサイズ、AdBlueタンク容量など、維持に必要な数字の早見表です。</p><a class="go" href="specs/">スペック表を見る →</a></div>
 <div class="card"><h3><a href="warning-lights/">警告灯・メッセージ辞典</a></h3><p>メーターに出た警告灯やメッセージの意味と緊急度、走ってよいか・すぐ止めるべきかをまとめました。</p><a class="go" href="warning-lights/">辞典を見る →</a></div>
 <div class="card"><h3><a href="adblue/">AdBlueスポットDB</a></h3><p>乗用車でもAdBlue（尿素水）を入れられる・買える店のデータベース。計量機のある店を中心に掲載しています。</p><a class="go" href="adblue/">店を探す →</a></div>
+<div class="card"><h3><a href="dealers/">ディーラー・整備工場一覧</a></h3><p>プジョー／シトロエン／フィアットの正規ディーラーと公式サービス拠点を、都道府県別にまとめました。</p><a class="go" href="dealers/">ディーラーを探す →</a></div>
 <div class="card"><h3><a href="recalls/">リコール速報</a></h3><p>3兄弟に関わるリコール・サービスキャンペーンを、国土交通省への届出ベースで記録しています。</p><a class="go" href="recalls/">リコール情報を見る →</a></div>
 <div class="card"><h3><a href="used-checklist/">中古購入チェックリスト</a></h3><p>中古の3兄弟を見るときに確認したい持病ポイントと切り分け方を、チェックリストにしました。</p><a class="go" href="used-checklist/">チェックリストを見る →</a></div>
 </div>
@@ -80,6 +84,7 @@
 <ul class="news-list">
 <li><span class="date">2026-11-11 報道</span><span class="tag tag-recall">リコール</span><a href="recalls/">ベルランゴ／リフター／ドブロにリコール（メーター表示不具合・計1,798台）</a></li>
 <li><span class="date">2026-06-20 報道</span><span class="tag tag-recall">リコール</span><a href="recalls/">3兄弟にリコール（コモンレール燃料漏れのおそれ・計1,001台）</a></li>
+<li><span class="date">お知らせ</span><span class="tag tag-info">サイト</span><a href="dealers/">「ディーラー・整備工場一覧」を追加しました。</a>3ブランドの正規ディーラーと公式サービス拠点を都道府県別に探せます。</li>
 <li><span class="date">お知らせ</span><span class="tag tag-info">サイト</span>「ステトリ」を開設しました。まずは実用データベースの7コンテンツから公開しています。</li>
 </ul>
 </div>
@@ -104,6 +109,7 @@
 <li><a href="specs/">スペック表</a></li>
 <li><a href="warning-lights/">警告灯辞典</a></li>
 <li><a href="adblue/">AdBlueスポットDB</a></li>
+<li><a href="dealers/">ディーラー一覧</a></li>
 <li><a href="recalls/">リコール速報</a></li>
 <li><a href="used-checklist/">中古チェック</a></li>
 <li><a href="fuel-log/">給油テンプレ</a></li>

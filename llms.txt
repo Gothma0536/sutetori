@@ -7,6 +7,7 @@
 - [消耗品スペック表](https://sutetori.gothamvisuals.jp/specs/): エンジンオイル規格（0W-30）と交換時期、タイヤサイズ、AdBlueタンク容量（約17L）
 - [警告灯・メッセージ辞典](https://sutetori.gothamvisuals.jp/warning-lights/): AdBlue警告灯、DPF警告灯など警告灯の意味と緊急度
 - [AdBlueスポットDB](https://sutetori.gothamvisuals.jp/adblue/): AdBlue（尿素水）が買える・入れられる店の一覧（未確認情報を含む。訪問前に店舗へ確認を）
+- [ディーラー・整備工場一覧](https://sutetori.gothamvisuals.jp/dealers/): プジョー／シトロエン／フィアットの正規ディーラーと公式サービス拠点の一覧（各ブランド公式の掲載情報に基づく）
 - [リコール速報](https://sutetori.gothamvisuals.jp/recalls/): 3兄弟のリコール届出情報（2026年6月: コモンレール 1,001台／2026年10月: メーター表示 1,798台）
 - [中古購入チェックリスト](https://sutetori.gothamvisuals.jp/used-checklist/): 中古の3兄弟を買うときの確認ポイント
 - [給油記録テンプレ](https://sutetori.gothamvisuals.jp/fuel-log/): 燃費・維持費の記録テンプレートと開発中の記録アプリ
