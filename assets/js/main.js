@@ -64,5 +64,64 @@
     brandSel.addEventListener('change', apply);
     prefSel.addEventListener('change', apply);
     apply();
+
+    // エリアから探す（都道府県タイル地図）: 都道府県の絞り込みと連動する
+    var map = document.getElementById('jm');
+    if (map) {
+      var tiles = Array.prototype.slice.call(map.querySelectorAll('.jm-t'));
+      var resetBtn = document.getElementById('jm-reset');
+      var basis = document.getElementById('jm-basis');
+      var filterBox = document.getElementById('dl-filter');
+      var KEY = { all: 'n', peugeot: 'np', citroen: 'nc', fiat: 'nf' };
+      var LABEL = { all: '3ブランド合計', peugeot: 'プジョー', citroen: 'シトロエン', fiat: 'フィアット' };
+      var syncMap = function () {
+        var b = brandSel.value, p = prefSel.value;
+        tiles.forEach(function (t) {
+          var pref = t.getAttribute('data-pref');
+          var n = parseInt(t.getAttribute('data-' + (KEY[b] || 'n')), 10) || 0;
+          var href = t.getAttribute('data-href');
+          t.querySelector('.jm-c b').textContent = n;
+          if (n && href) {
+            t.setAttribute('href', href);
+            t.classList.remove('is-zero');
+            t.setAttribute('aria-label', pref + ' ' + n + '件');
+          } else {
+            t.removeAttribute('href');
+            t.classList.add('is-zero');
+            t.setAttribute('aria-label', pref + ' 0件（掲載なし）');
+          }
+          if (pref === p) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+        });
+        if (basis) basis.textContent = LABEL[b] || LABEL.all;
+        if (resetBtn) resetBtn.hidden = (p === 'all');
+      };
+      map.addEventListener('click', function (e) {
+        var t = e.target.closest('.jm-t');
+        if (!t || !t.hasAttribute('href')) return;
+        var pref = t.getAttribute('data-pref');
+        var ok = Array.prototype.some.call(prefSel.options, function (o) { return o.value === pref; });
+        if (!ok) return;                       // 選択肢に無い場合は通常のページ内リンクとして動かす
+        e.preventDefault();
+        prefSel.value = pref;
+        apply();
+        syncMap();
+        if (filterBox) {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          filterBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+        if (countEl) {
+          countEl.setAttribute('tabindex', '-1');
+          try { countEl.focus({ preventScroll: true }); } catch (err) { countEl.focus(); }
+        }
+      });
+      if (resetBtn) resetBtn.addEventListener('click', function () {
+        prefSel.value = 'all';
+        apply();
+        syncMap();
+      });
+      brandSel.addEventListener('change', syncMap);
+      prefSel.addEventListener('change', syncMap);
+      syncMap();
+    }
   }
 })();
