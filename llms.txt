@@ -31,6 +31,8 @@
 - [このサイトについて](https://sutetori.gothamvisuals.jp/about/): 非公式サイトであること、免責、運営者情報
 - [ステトリ掲示板](https://sutetori.gothamvisuals.jp/board/): オーナー同士の掲示板（納車・購入の相談／警告灯・トラブルの相談／ふだんの使い方・雑談／ディーラー・整備工場の口コミ）。書き込みは投稿者個人の意見・体験
 - 店舗ごとの口コミ（https://sutetori.gothamvisuals.jp/dealers/<店舗ID>/）: ディーラー一覧の各店舗について、利用者が★評価つきの口コミを投稿できるページ
+- [みんなの写真](https://sutetori.gothamvisuals.jp/photos/): オーナー1人ずつの紹介（写真・車種・都道府県・コメント。投稿は編集部の確認後に掲載）
+- [協賛企業の募集](https://sutetori.gothamvisuals.jp/sponsors/): 協賛企業の募集案内（現在の掲載企業なし。一覧の形・条件は未定）
 - 店舗ページのURLの例: シトロエン松山 https://sutetori.gothamvisuals.jp/dealers/citroen-matsuyama/／シトロエン高松 https://sutetori.gothamvisuals.jp/dealers/citroen-takamatsu/／PEUGEOT 松山 https://sutetori.gothamvisuals.jp/dealers/peugeot-matsuyama/／フィアット 高松 https://sutetori.gothamvisuals.jp/dealers/fiat-takamatsu/（全276店。店名・住所・電話・公式の取扱表示は各ブランド公式のディーラー一覧に基づく）
 
 ## 注意

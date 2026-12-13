@@ -71,7 +71,7 @@ async function login(context) {
 // ---------- 画面 ----------
 function page(title, inner, status = 200, headers = {}) {
   return htmlResponse(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${esc(title)}｜ステトリ</title><link rel="stylesheet" href="/assets/css/style.css"><script src="/assets/js/board.js" defer></script></head>
-<body class="adm"><header class="adm-top"><div class="wrap"><p class="adm-brand"><a href="/admin/">ステトリ 管理画面</a></p><a class="adm-site" href="/board/">掲示板を見る</a></div></header>
+<body class="adm"><header class="adm-top"><div class="wrap"><p class="adm-brand"><a href="/admin/">ステトリ 管理画面</a></p><span><a class="adm-site" href="/admin/photos/">写真の審査</a>　<a class="adm-site" href="/board/">掲示板を見る</a></span></div></header>
 <main class="wrap adm-main" id="content">${inner}</main></body></html>`, status, { "X-Robots-Tag": "noindex, nofollow", "X-Frame-Options": "DENY", ...headers });
 }
 function loginPage(msg = "", status = 200) {

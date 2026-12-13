@@ -8,3 +8,7 @@ compatibility_date = "2025-09-01"
 binding = "DB"
 database_name = "sutetori-board"
 database_id = "91547d6c-9306-4eb6-bfdd-55ebc0f474c3"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "sutetori-photos"
