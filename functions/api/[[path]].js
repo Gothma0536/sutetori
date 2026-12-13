@@ -43,7 +43,7 @@ function done(request, location, message, status = "ok") {
 function fail(request, message, code = 400) {
   if (wantsJson(request)) return jsonResponse({ ok: false, message }, code);
   return htmlResponse(`<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>投稿できませんでした｜ステトリ</title><link rel="stylesheet" href="/assets/css/style.css"></head>
-<body><main class="wrap bd-fail" id="content"><p class="page-fr" lang="fr">Oups</p><h1>投稿できませんでした</h1><p>${esc(message)}</p><p>ブラウザの「戻る」で入力画面に戻ると、書いた内容が残っていることが多いです。</p><p><a class="btn btn-ghost" href="/board/">掲示板のトップへ</a></p></main></body></html>`, code);
+<body><main class="wrap bd-fail" id="content"><p class="page-fr" lang="en">Sorry</p><h1>投稿できませんでした</h1><p>${esc(message)}</p><p>ブラウザの「戻る」で入力画面に戻ると、書いた内容が残っていることが多いです。</p><p><a class="btn btn-ghost" href="/board/">掲示板のトップへ</a></p></main></body></html>`, code);
 }
 // ハニーポット（人には見えない入力欄）に何か入っていたら、ボットとみなして保存せずに成功のふりをする
 function isBot(form) {

@@ -8,8 +8,8 @@ var ctx = cv.getContext('2d');
 var mqR = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 var PI2 = Math.PI * 2;
 var INK = '#F4F1EA';
-var BAND = ['61,126,234', '241,238,231', '229,65,75'];
-var TINT = ['244,241,234', '169,198,255', '246,199,203'];
+var BAND = ['111,138,196', '241,238,231', '95,167,156'];
+var TINT = ['244,241,234', '178,194,230', '165,212,203'];
 var PARTS = [], WHEELS = [], RIMS = new Path2D();
 [].forEach.call(van.querySelectorAll('path'), function (p) { PARTS.push({ k: p.getAttribute('data-k'), p: new Path2D(p.getAttribute('d')) }); });
 [].forEach.call(van.querySelectorAll('circle'), function (c) {
@@ -122,7 +122,7 @@ else if (p.k === 'mirror') {
 ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; ctx.fill(p.p);
 ctx.globalCompositeOperation = 'source-over';
 }
-else if (p.k === 'tail') { ctx.strokeStyle = '#F0525C'; ctx.lineWidth = lw * 1.9; }
+else if (p.k === 'tail') { ctx.strokeStyle = '#5FA79C'; ctx.lineWidth = lw * 1.9; }
 else if (p.k === 'head') { ctx.lineWidth = lw * 1.5; }
 ctx.stroke(p.p);
 }
