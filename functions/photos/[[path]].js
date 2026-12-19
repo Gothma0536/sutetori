@@ -6,7 +6,7 @@ import {
   esc, clean, ipHash, sameOrigin, wantsJson, htmlResponse, jsonResponse, redirect, shell, fill,
 } from "../_lib/core.js";
 import {
-  PHOTO_CARS, PHOTO_PREFS, PHOTO_LIMITS, hasPhotos, sniff, cleanJpeg, cleanPng, photoHoldFlags, photoNameError, validEmail,
+  PHOTO_CARS, PHOTO_PREFS, PHOTO_EXTRA, PHOTO_FUEL, PHOTO_LIMITS, hasPhotos, parseFuel, sniff, cleanJpeg, cleanPng, photoHoldFlags, photoNameError, validEmail,
   photoRateCheck, photoCardHtml, photoFlashHtml,
 } from "../_lib/photos.js";
 
@@ -45,7 +45,7 @@ async function gallery(context, url) {
   }
   const page = Math.max(1, Math.min(500, parseInt(url.searchParams.get("page") || "1", 10) || 1));
   const { results } = await env.DB.prepare(
-    `SELECT id, name, car, pref, comment, width, height, mime, created_at, approved_at FROM photos
+    `SELECT id, name, car, pref, comment, reason, fuel_kmpl, good_points, bad_points, gear, width, height, mime, created_at, approved_at FROM photos
       WHERE status = 'public' ORDER BY approved_at DESC, id DESC LIMIT ?1 OFFSET ?2`
   ).bind(PHOTO_LIMITS.perPage + 1, (page - 1) * PHOTO_LIMITS.perPage).all();
   const rows = results || [];
@@ -127,6 +127,16 @@ async function submit(context) {
   // コメントは数行書ける欄なので、空行は1つまで残す（3つ以上続く改行を2つに詰める）
   const comment = clean(form.get("comment"), PHOTO_LIMITS.comment).replace(/\n{3,}/g, "\n\n");
   const email = clean(form.get("email"), PHOTO_LIMITS.email);
+  // 2026-12-19 任意の5項目（購入理由・実燃費・良かった点・不満点・おすすめ用品）。空欄は null で保存する
+  const extra = {};
+  for (const f of PHOTO_EXTRA) {
+    if (f.key === "fuel_kmpl") continue;
+    const v = clean(form.get(f.key), f.max + 50).replace(/\n{3,}/g, "\n\n");
+    if (v.length > f.max) return fail(request, `${f.label}は${f.max}文字以内で書いてください。`);
+    extra[f.key] = v || null;
+  }
+  const fuel = parseFuel(form.get("fuel_kmpl"));
+  if (Number.isNaN(fuel)) return fail(request, `実燃費は${PHOTO_FUEL.min}〜${PHOTO_FUEL.max}の数字（km/L）で書いてください（例: 15.2）。空欄でも送れます。`);
   if (!name) return fail(request, "表示名を書いてください。");
   if (name.length > PHOTO_LIMITS.name) return fail(request, `表示名は${PHOTO_LIMITS.name}文字以内にしてください。`);
   const ne = photoNameError(name);
@@ -159,12 +169,14 @@ async function submit(context) {
   const d = new Date(now + 9 * 3600 * 1000);
   const key = `photos/${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${crypto.randomUUID()}.${img.ext}`;
   await env.PHOTOS.put(key, img.bytes, { httpMetadata: { contentType: img.mime } });
-  const flags = photoHoldFlags(name, comment);
+  const flags = photoHoldFlags(name, comment, extra.reason || "", extra.good_points || "", extra.bad_points || "", extra.gear || "");
   try {
     await env.DB.prepare(
-      `INSERT INTO photos (status, name, car, pref, comment, email, r2_key, mime, width, height, bytes, flags, consent, ip_hash, created_at)
-       VALUES ('pending', ?1, ?2, ?13, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 1, ?11, ?12)`
-    ).bind(name, car, comment, email || null, key, img.mime, img.width, img.height, img.bytes.length, flags || null, ih, now, pref).run();
+      `INSERT INTO photos (status, name, car, pref, comment, email, r2_key, mime, width, height, bytes, flags, consent, ip_hash, created_at,
+                          reason, fuel_kmpl, good_points, bad_points, gear)
+       VALUES ('pending', ?1, ?2, ?13, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 1, ?11, ?12, ?14, ?15, ?16, ?17, ?18)`
+    ).bind(name, car, comment, email || null, key, img.mime, img.width, img.height, img.bytes.length, flags || null, ih, now, pref,
+      extra.reason, fuel, extra.good_points, extra.bad_points, extra.gear).run();
   } catch (e) {
     // D1 に書けなかったときは、R2 に置いた画像を残さない（宙に浮いた画像を作らない）
     try { await env.PHOTOS.delete(key); } catch (e2) { /* noop */ }

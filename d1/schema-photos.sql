@@ -18,7 +18,13 @@ CREATE TABLE IF NOT EXISTS photos (
   consent     INTEGER NOT NULL DEFAULT 0,          -- 応募条件3点（自分で撮影／ナンバー等を隠した／サイト・Instagramでの紹介）への同意
   ip_hash     TEXT,                                -- IPそのものは保存しない（塩付きハッシュの先頭24桁）
   created_at  INTEGER NOT NULL,                    -- UNIX ミリ秒
-  approved_at INTEGER                              -- 承認した時刻（掲載の並び順）
+  approved_at INTEGER,                             -- 承認した時刻（掲載の並び順）
+  -- 2026-12-19 写真項目の拡張（任意・公開。どれも NULL 可。既存の本番表には migrate-20261219-photo-extra.sql で足す）
+  reason      TEXT,                                -- 購入理由（200字まで）
+  fuel_kmpl   REAL,                                -- 実燃費 km/L（オーナー申告。3〜40、小数第1位）
+  good_points TEXT,                                -- 良かった点（200字まで）
+  bad_points  TEXT,                                -- 不満点（200字まで）
+  gear        TEXT                                 -- おすすめ用品（150字まで）
 );
 CREATE INDEX IF NOT EXISTS idx_photos_status ON photos (status, approved_at DESC, id DESC);
 CREATE INDEX IF NOT EXISTS idx_photos_ip ON photos (ip_hash, created_at);

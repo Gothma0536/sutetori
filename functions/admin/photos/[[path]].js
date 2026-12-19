@@ -4,7 +4,7 @@
 //   GET  /admin/photos/img/<id>                      … 審査用の画像（状態を問わず表示。ログイン必須）
 //   POST /admin/photos/action                        … 承認・却下・非公開に戻す・削除（削除は R2 の画像も消す）
 import { esc, fmtDate, htmlResponse, redirect, sameOrigin } from "../../_lib/core.js";
-import { photoCarLabel, hasPhotos, adminAuthed } from "../../_lib/photos.js";
+import { photoCarLabel, hasPhotos, adminAuthed, photoExtraItems } from "../../_lib/photos.js";
 
 const TABS = [
   ["pending", "審査待ち"],
@@ -65,7 +65,7 @@ ${flash ? `<p class="bd-flash bd-flash-ok" role="status">${esc(flash)}</p>` : ""
 <li>ナンバープレートが読める状態で写っていないか（隠してあれば可）。</li>
 <li>人の顔・表札・住所が分かる景色など、個人や場所が特定されるものが写っていないか。</li>
 <li>本人が撮った写真に見えるか（カタログ写真・他サイトの転載らしきものは承認しない）。</li>
-<li>写真の向き（横倒しになっていないか）と、表示名・コメントの内容（市区町村・勤務先・家族の名前など、個人や場所が特定される記載がないか）。</li>
+<li>写真の向き（横倒しになっていないか）と、表示名・コメントの内容（市区町村・勤務先・家族の名前など、個人や場所が特定される記載がないか）。任意の項目（購入理由・実燃費・良かった点・不満点・おすすめ用品）も公開されるので、同じように確認してください。</li>
 </ul><p>一つでも当てはまれば「却下」にしてください。却下した写真は公開されず、画像も配信されません。不要になったら「削除」で画像ごと消せます。</p></div>
 ${rows.length ? `<div class="adm-list">${rows.map((p) => card(p, tab)).join("")}</div>` : '<p class="bd-empty">該当する写真はありません。</p>'}
 <p class="adm-note">「削除」は元に戻せません（データベースの記録と、保存してある画像の両方を消します）。迷うときは「却下」にしてください。</p>`);
@@ -87,9 +87,16 @@ function card(p, tab) {
 <p class="adm-meta"><span class="adm-st st-${p.status === "public" ? "public" : p.status === "pending" ? "pending" : "hidden"}">${STATUS_LABEL[p.status] || esc(p.status)}</span><span>${esc(p.name)}</span><span>${fmtDate(p.created_at)}</span><span>${Number(p.width)}×${Number(p.height)}・${kb}KB</span><span class="adm-ip" title="IPのハッシュ（同じ人の連投の目安）">ID ${esc(String(p.ip_hash || "").slice(0, 8))}</span></p>
 ${p.flags ? `<p class="adm-flags"><span class="adm-flag">注意: ${esc(p.flags)}</span></p>` : ""}
 <div class="adm-body">${esc(p.comment)}</div>
-<p class="adm-meta"><span>連絡先（非公開）: ${p.email ? esc(p.email) : "なし"}</span><span>応募条件への同意: ${p.consent ? "あり" : "なし"}</span></p>
+${extraHtml(p)}<p class="adm-meta"><span>連絡先（非公開）: ${p.email ? esc(p.email) : "なし"}</span><span>応募条件への同意: ${p.consent ? "あり" : "なし"}</span></p>
 <form method="post" action="/admin/photos/action" class="adm-actions"><input type="hidden" name="id" value="${p.id}"><input type="hidden" name="tab" value="${tab}">${b.join("")}</form>
 </div></article>`;
+}
+
+// 2026-12-19 任意の5項目（入力があるものだけ。空なら「なし」と1行で示す）
+function extraHtml(p) {
+  const items = photoExtraItems(p);
+  if (!items.length) return '<p class="adm-meta"><span>任意の項目（購入理由・実燃費・良かった点・不満点・おすすめ用品）: なし</span></p>\n';
+  return '<dl class="adm-extra">' + items.map((it) => `<div><dt>${esc(it.label)}</dt><dd>${esc(it.value)}</dd></div>`).join("") + "</dl>\n";
 }
 
 async function image(context, id) {

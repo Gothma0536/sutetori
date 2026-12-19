@@ -86,15 +86,14 @@
     });
   });
 
-  // 一言コメントの文字数
-  var ta = form.querySelector('textarea[maxlength][data-count]');
-  if (ta) {
+  // コメントと任意項目の文字数（2026-12-19: 任意の欄にも効くよう、data-count の付いた欄すべてに）
+  Array.prototype.forEach.call(form.querySelectorAll('textarea[maxlength][data-count]'), function (ta) {
     var out = document.getElementById(ta.getAttribute('data-count'));
     var max = +ta.getAttribute('maxlength');
     var upd = function () { if (out) out.textContent = ta.value.length + ' / ' + max + '文字'; };
     ta.addEventListener('input', upd);
     upd();
-  }
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();

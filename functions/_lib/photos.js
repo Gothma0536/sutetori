@@ -3,9 +3,9 @@
 // 画像は R2（バインディング PHOTOS）、投稿の情報は D1（バインディング DB の photos 表）に置く。
 // 投稿はすべて「審査待ち（pending）」で受け付け、管理画面で承認したものだけを公開する。
 import { esc, hmacHex, timingSafeEqual, NG_WORDS, RESERVED_NAME_WORDS } from "./core.js";
-import { PHOTO_CARS, PHOTO_PREFS, PHOTO_STORY } from "./photo_catalog.js";
+import { PHOTO_CARS, PHOTO_PREFS, PHOTO_STORY, PHOTO_EXTRA, PHOTO_FUEL } from "./photo_catalog.js";
 
-export { PHOTO_CARS, PHOTO_PREFS };
+export { PHOTO_CARS, PHOTO_PREFS, PHOTO_EXTRA, PHOTO_FUEL };
 
 export const PHOTO_LIMITS = {
   name: 20,             // 表示名の最大文字数
@@ -117,6 +117,34 @@ export function photoNameError(name) {
   }
   return "";
 }
+// 2026-12-19 写真項目の拡張: 実燃費（km/L）の読み取り。空欄は null、読めない・範囲外は NaN を返す。
+// 全角の数字・小数点と、末尾の「km/L」は許す（例: 「１５．２」「15.2km/L」）。小数第1位に丸めて保存する
+export function parseFuel(v) {
+  let s = String(v == null ? "" : v).trim()
+    .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+    .replace(/[．。，,]/g, ".")
+    .replace(/\s*(km|ｋｍ|キロ)\s*[/／]?\s*(l|ｌ|L|Ｌ|リットル)?\s*$/i, "")
+    .trim();
+  if (!s) return null;
+  if (!/^\d{1,2}(\.\d{1,2})?$/.test(s)) return NaN;
+  const n = Math.round(Number(s) * 10) / 10;
+  if (!(n >= PHOTO_FUEL.min && n <= PHOTO_FUEL.max)) return NaN;
+  return n;
+}
+export function fmtFuel(n) {
+  const x = Number(n);
+  return n == null || n === "" || !isFinite(x) || x <= 0 ? "" : x.toFixed(1) + " km/L";
+}
+// 任意の5項目を「見出し・中身」の組にする（空の項目は出さない）。カードと管理画面で共用
+export function photoExtraItems(p) {
+  const out = [];
+  for (const f of PHOTO_EXTRA) {
+    const v = f.key === "fuel_kmpl" ? fmtFuel(p[f.key]) : String(p[f.key] || "").trim();
+    if (v) out.push({ key: f.key, label: f.label, value: v });
+  }
+  return out;
+}
+
 export function validEmail(s) {
   return /^[^\s@<>"']{1,64}@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(s);
 }
@@ -147,7 +175,7 @@ export function fmtDay(ms) {
   const p = (n) => String(n).padStart(2, "0");
   return `${d.getUTCFullYear()}.${p(d.getUTCMonth() + 1)}.${p(d.getUTCDate())}`;
 }
-// 第12次改修: 1件＝1人のオーナーのカード（写真・表示名・車種・都道府県・コメント）
+// 第12次改修: 1件＝1人のオーナーのカード（写真・表示名・車種・都道府県・コメント）。2026-12-19: 任意の5項目（入力があるものだけ）を追加
 export function photoCardHtml(p, i) {
   const car = photoCarLabel(p.car);
   const pref = PHOTO_PREFS.includes(p.pref) ? p.pref : "";
@@ -160,8 +188,17 @@ export function photoCardHtml(p, i) {
 <header class="ph-head"><h3 class="ph-name" id="ph-${id}-n">${esc(p.name)} <span>さん</span></h3>
 <p class="ph-meta"><span class="bd-car">${esc(car)}</span>${pref ? `<span class="ph-pref">${esc(pref)}</span>` : ""}</p></header>
 ${p.comment ? `<p class="ph-comment">${esc(p.comment)}</p>` : ""}
-<p class="ph-day">掲載 <time datetime="${new Date(Number(p.approved_at || p.created_at)).toISOString()}">${day}</time></p>
+${photoExtraHtml(p)}<p class="ph-day">掲載 <time datetime="${new Date(Number(p.approved_at || p.created_at)).toISOString()}">${day}</time></p>
 </div></article></li>`;
+}
+
+// 任意の5項目（入力されたものだけ）。実燃費はオーナーの申告値であることを添える
+export function photoExtraHtml(p) {
+  const items = photoExtraItems(p);
+  if (!items.length) return "";
+  return '<dl class="ph-facts">' + items.map((it) =>
+    `<div class="ph-fact ph-fact-${it.key.replace(/_/g, "-")}"><dt>${esc(it.label)}</dt><dd>${esc(it.value)}${it.key === "fuel_kmpl" ? '<span class="ph-self">（オーナー申告）</span>' : ""}</dd></div>`
+  ).join("") + "</dl>\n";
 }
 
 export const PHOTO_FLASH = {

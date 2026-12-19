@@ -21,7 +21,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg?v=e317a0d661">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=c712c8d1e7">
 <script>document.documentElement.className+=' js'</script>
-<link rel="stylesheet" href="../assets/css/style.css?v=b7610db7dc">
+<link rel="stylesheet" href="../assets/css/style.css?v=17166da99c">
 <script src="../assets/js/main.js?v=07e677b8b8" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-00SYREBQGN"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-00SYREBQGN');</script>
@@ -81,7 +81,7 @@
 }
 </script>
 <meta name="robots" content="index,follow">
-<script src="../assets/js/photos.js?v=7724b370ea" defer></script>
+<script src="../assets/js/photos.js?v=f6e4e89e1b" defer></script>
 </head>
 <body data-motion="quiet">
 <a class="skip" href="#content">本文へ移動</a>
@@ -139,7 +139,7 @@
 </section>
 <section id="rules">
 <h2 class="sec">応募条件</h2>
-<ol class="ph-rules"><li><span><strong>ご自身で撮影した写真に限ります。</strong>カタログや他のサイト・SNSから持ってきた写真は送らないでください。</span></li><li><span><strong>ナンバープレートは写さないか、隠してから送ってください。</strong>人の顔、表札、住所が分かる景色など、個人や場所が特定されるものも同じです。編集部でも確認し、写っている写真は掲載しません。</span></li><li><span>掲載した写真は、このサイトと、ステトリの Instagram で紹介する場合があります。送信フォームで、このことへの同意をお願いしています。</span></li><li><span>写真の形式は JPEG または PNG です。スマホで撮った写真をそのまま選べます（送る前に、ブラウザの中で長い辺1600pxに縮小します）。</span></li><li><span>撮影した場所などの情報（Exif）は、保存の前に取り除きます。表示名・車種・都道府県・コメントは写真と一緒に公開します（市区町村より細かい場所は書かないでください）。連絡先メールアドレスは任意で、公開しません。</span></li><li><span>すぐには公開されません。編集部で確認してから掲載します。応募条件に合わない写真や、コメントの内容によっては掲載しないことがあります。</span></li></ol>
+<ol class="ph-rules"><li><span><strong>ご自身で撮影した写真に限ります。</strong>カタログや他のサイト・SNSから持ってきた写真は送らないでください。</span></li><li><span><strong>ナンバープレートは写さないか、隠してから送ってください。</strong>人の顔、表札、住所が分かる景色など、個人や場所が特定されるものも同じです。編集部でも確認し、写っている写真は掲載しません。</span></li><li><span>掲載した写真は、このサイトと、ステトリの Instagram で紹介する場合があります。送信フォームで、このことへの同意をお願いしています。</span></li><li><span>写真の形式は JPEG または PNG です。スマホで撮った写真をそのまま選べます（送る前に、ブラウザの中で長い辺1600pxに縮小します）。</span></li><li><span>撮影した場所などの情報（Exif）は、保存の前に取り除きます。表示名・車種・都道府県・コメントと、任意で書いた項目（購入理由・実燃費・良かった点・不満点・おすすめ用品）は写真と一緒に公開します（市区町村より細かい場所は書かないでください）。連絡先メールアドレスは任意で、公開しません。</span></li><li><span>すぐには公開されません。編集部で確認してから掲載します。応募条件に合わない写真や、コメントの内容によっては掲載しないことがあります。</span></li></ol>
 </section>
 <section class="bd-form-wrap" id="submit" aria-labelledby="ps-h">
 <form class="bd-form" method="post" action="/photos/submit" enctype="multipart/form-data" data-ph-form>
@@ -164,6 +164,14 @@
 <p class="bd-hint ph-ta-hint" id="ps-comment-hint">たとえば、この車に決めた理由、乗りはじめてから変わったこと、お気に入りの使い方など。20〜400文字で、数行どうぞ。</p>
 <textarea class="ph-ta" id="ps-comment" name="comment" required minlength="20" maxlength="400" rows="7" data-count="ps-count" aria-describedby="ps-comment-hint ps-count" placeholder="例: 子どもが2人になって、スライドドアの車を探していました。…"></textarea>
 <p class="bd-count" id="ps-count">400文字まで</p></div>
+<fieldset class="ph-more"><legend class="bd-label">もう少し詳しく<span class="opt">任意</span></legend>
+<p class="bd-hint">購入理由や実燃費、良かった点・不満点も書けます。どれも空欄のままで送れます。書いた項目だけをカードに載せます。</p>
+<div class="bd-field"><label class="bd-label" for="ps-reason">購入理由<span class="opt">任意</span></label><textarea class="ph-ta-s" id="ps-reason" name="reason" maxlength="200" rows="3" data-count="ps-reason-count" aria-describedby="ps-reason-count" placeholder="例: スライドドアと荷室の広さ。キャンプ道具を積みたかった"></textarea><p class="bd-count" id="ps-reason-count">200文字まで</p></div>
+<div class="bd-field"><label class="bd-label" for="ps-fuel-kmpl">実燃費<span class="opt">任意</span></label><div class="ph-fuel"><input type="text" id="ps-fuel-kmpl" name="fuel_kmpl" inputmode="decimal" maxlength="5" pattern="[0-9０-９]{1,2}([.．][0-9０-９]{1,2})?" autocomplete="off" placeholder="例: 15.2" title="数字で書いてください（例: 15.2）" aria-describedby="ps-fuel-kmpl-hint"><span class="ph-unit">km/L</span></div><p class="bd-hint" id="ps-fuel-kmpl-hint">普段の乗り方での燃費を、1Lあたりの距離（km/L）で。3〜40の数字で書いてください（小数点以下は1桁で表示します）。</p></div>
+<div class="bd-field"><label class="bd-label" for="ps-good-points">良かった点<span class="opt">任意</span></label><textarea class="ph-ta-s" id="ps-good-points" name="good_points" maxlength="200" rows="3" data-count="ps-good-points-count" aria-describedby="ps-good-points-count" placeholder="例: 後ろの席が広く、子どもの乗せ降ろしが楽"></textarea><p class="bd-count" id="ps-good-points-count">200文字まで</p></div>
+<div class="bd-field"><label class="bd-label" for="ps-bad-points">不満点<span class="opt">任意</span></label><textarea class="ph-ta-s" id="ps-bad-points" name="bad_points" maxlength="200" rows="3" data-count="ps-bad-points-count" aria-describedby="ps-bad-points-count" placeholder="例: 背が高いので、入れない立体駐車場がある"></textarea><p class="bd-count" id="ps-bad-points-count">200文字まで</p></div>
+<div class="bd-field"><label class="bd-label" for="ps-gear">おすすめ用品<span class="opt">任意</span></label><textarea class="ph-ta-s" id="ps-gear" name="gear" maxlength="150" rows="3" data-count="ps-gear-count" aria-describedby="ps-gear-count" placeholder="例: 荷室のラゲッジトレイ、天井の収納ネット"></textarea><p class="bd-count" id="ps-gear-count">150文字まで</p></div>
+</fieldset>
 <div class="bd-field"><label class="bd-label" for="ps-email">連絡先メールアドレス<span class="opt">任意・非公開</span></label>
 <input type="email" id="ps-email" name="email" maxlength="254" autocomplete="email" inputmode="email">
 <p class="bd-hint">掲載についてご連絡することがある場合にだけ使います。公開はしません。</p></div>
