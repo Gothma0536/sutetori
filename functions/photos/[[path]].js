@@ -136,6 +136,10 @@ async function submit(context) {
     // ブラウザ自動入力でメールアドレス単体が入った任意項目は保存しない（公開欄への混入防止）
     extra[f.key] = (!v || validEmail(v) || (email && v.toLowerCase() === email.toLowerCase())) ? null : v;
   }
+  // 2026-12-21 Instagramアカウント名（任意・非公開）。先頭の@を外し、半角英数字・ドット・アンダースコアの1〜30文字だけ保存する。
+  // 形式に合わない値（メールアドレス形式を含む）は null にして保存しない（応募自体は失敗させない）
+  const igRaw = clean(form.get("ig_username"), 60).replace(/^@+/, "");
+  const igUsername = /^[A-Za-z0-9._]{1,30}$/.test(igRaw) ? igRaw : null;
   const fuel = parseFuel(form.get("fuel_kmpl"));
   if (Number.isNaN(fuel)) return fail(request, `実燃費は${PHOTO_FUEL.min}〜${PHOTO_FUEL.max}の数字（km/L）で書いてください（例: 15.2）。空欄でも送れます。`);
   if (!name) return fail(request, "表示名を書いてください。");
@@ -174,10 +178,10 @@ async function submit(context) {
   try {
     await env.DB.prepare(
       `INSERT INTO photos (status, name, car, pref, comment, email, r2_key, mime, width, height, bytes, flags, consent, ip_hash, created_at,
-                          reason, fuel_kmpl, good_points, bad_points, gear)
-       VALUES ('pending', ?1, ?2, ?13, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 1, ?11, ?12, ?14, ?15, ?16, ?17, ?18)`
+                          reason, fuel_kmpl, good_points, bad_points, gear, ig_username)
+       VALUES ('pending', ?1, ?2, ?13, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 1, ?11, ?12, ?14, ?15, ?16, ?17, ?18, ?19)`
     ).bind(name, car, comment, email || null, key, img.mime, img.width, img.height, img.bytes.length, flags || null, ih, now, pref,
-      extra.reason, fuel, extra.good_points, extra.bad_points, extra.gear).run();
+      extra.reason, fuel, extra.good_points, extra.bad_points, extra.gear, igUsername).run();
   } catch (e) {
     // D1 に書けなかったときは、R2 に置いた画像を残さない（宙に浮いた画像を作らない）
     try { await env.PHOTOS.delete(key); } catch (e2) { /* noop */ }

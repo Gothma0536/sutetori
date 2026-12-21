@@ -87,7 +87,7 @@ function card(p, tab) {
 <p class="adm-meta"><span class="adm-st st-${p.status === "public" ? "public" : p.status === "pending" ? "pending" : "hidden"}">${STATUS_LABEL[p.status] || esc(p.status)}</span><span>${esc(p.name)}</span><span>${fmtDate(p.created_at)}</span><span>${Number(p.width)}×${Number(p.height)}・${kb}KB</span><span class="adm-ip" title="IPのハッシュ（同じ人の連投の目安）">ID ${esc(String(p.ip_hash || "").slice(0, 8))}</span></p>
 ${p.flags ? `<p class="adm-flags"><span class="adm-flag">注意: ${esc(p.flags)}</span></p>` : ""}
 <div class="adm-body">${esc(p.comment)}</div>
-${extraHtml(p)}<p class="adm-meta"><span>連絡先（非公開）: ${p.email ? esc(p.email) : "なし"}</span><span>応募条件への同意: ${p.consent ? "あり" : "なし"}</span></p>
+${extraHtml(p)}<p class="adm-meta"><span>連絡先（非公開）: ${p.email ? esc(p.email) : "なし"}</span>${p.ig_username ? `<span>Instagram（非公開）: @${esc(p.ig_username)}</span>` : ""}<span>応募条件への同意: ${p.consent ? "あり" : "なし"}</span></p>
 <form method="post" action="/admin/photos/action" class="adm-actions"><input type="hidden" name="id" value="${p.id}"><input type="hidden" name="tab" value="${tab}">${b.join("")}</form>
 </div></article>`;
 }

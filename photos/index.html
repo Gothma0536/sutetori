@@ -139,7 +139,7 @@
 </section>
 <section id="rules">
 <h2 class="sec">応募条件</h2>
-<ol class="ph-rules"><li><span><strong>ご自身で撮影した写真に限ります。</strong>カタログや他のサイト・SNSから持ってきた写真は送らないでください。</span></li><li><span><strong>ナンバープレートは写さないか、隠してから送ってください。</strong>人の顔、表札、住所が分かる景色など、個人や場所が特定されるものも同じです。編集部でも確認し、写っている写真は掲載しません。</span></li><li><span>掲載した写真は、このサイトと、ステトリの Instagram で紹介する場合があります。送信フォームで、このことへの同意をお願いしています。</span></li><li><span>写真の形式は JPEG または PNG です。スマホで撮った写真をそのまま選べます（送る前に、ブラウザの中で長い辺1600pxに縮小します）。</span></li><li><span>撮影した場所などの情報（Exif）は、保存の前に取り除きます。表示名・車種・都道府県・コメントと、任意で書いた項目（購入理由・実燃費・良かった点・不満点・おすすめ用品）は写真と一緒に公開します（市区町村より細かい場所は書かないでください）。連絡先メールアドレスは任意で、公開しません。</span></li><li><span>すぐには公開されません。編集部で確認してから掲載します。応募条件に合わない写真や、コメントの内容によっては掲載しないことがあります。</span></li></ol>
+<ol class="ph-rules"><li><span><strong>ご自身で撮影した写真に限ります。</strong>カタログや他のサイト・SNSから持ってきた写真は送らないでください。</span></li><li><span><strong>ナンバープレートは写さないか、隠してから送ってください。</strong>人の顔、表札、住所が分かる景色など、個人や場所が特定されるものも同じです。編集部でも確認し、写っている写真は掲載しません。</span></li><li><span>掲載した写真は、このサイトと、ステトリの Instagram で紹介する場合があります。送信フォームで、このことへの同意をお願いしています。</span></li><li><span>写真の形式は JPEG または PNG です。スマホで撮った写真をそのまま選べます（送る前に、ブラウザの中で長い辺1600pxに縮小します）。</span></li><li><span>撮影した場所などの情報（Exif）は、保存の前に取り除きます。表示名・車種・都道府県・コメントと、任意で書いた項目（購入理由・実燃費・良かった点・不満点・おすすめ用品）は写真と一緒に公開します（市区町村より細かい場所は書かないでください）。連絡先メールアドレスとInstagramアカウント名は任意で、どちらも公開しません（Instagramアカウント名は、紹介ストーリーズで@メンションを付けるためだけに使います）。</span></li><li><span>すぐには公開されません。編集部で確認してから掲載します。応募条件に合わない写真や、コメントの内容によっては掲載しないことがあります。</span></li></ol>
 </section>
 <section class="bd-form-wrap" id="submit" aria-labelledby="ps-h">
 <form class="bd-form" method="post" action="/photos/submit" enctype="multipart/form-data" data-ph-form>
@@ -172,6 +172,9 @@
 <div class="bd-field"><label class="bd-label" for="ps-bad-points">不満点<span class="opt">任意</span></label><textarea class="ph-ta-s" id="ps-bad-points" name="bad_points" maxlength="200" rows="3" autocomplete="off" data-count="ps-bad-points-count" aria-describedby="ps-bad-points-count" placeholder="例: 背が高いので、入れない立体駐車場がある"></textarea><p class="bd-count" id="ps-bad-points-count">200文字まで</p></div>
 <div class="bd-field"><label class="bd-label" for="ps-gear">おすすめ用品<span class="opt">任意</span></label><textarea class="ph-ta-s" id="ps-gear" name="gear" maxlength="150" rows="3" autocomplete="off" data-count="ps-gear-count" aria-describedby="ps-gear-count" placeholder="例: 荷室のラゲッジトレイ、天井の収納ネット"></textarea><p class="bd-count" id="ps-gear-count">150文字まで</p></div>
 </fieldset>
+<div class="bd-field"><label class="bd-label" for="ps-ig">Instagramアカウント名<span class="opt">任意・非公開</span></label>
+<input type="text" id="ps-ig" name="ig_username" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例: stetori_official" aria-describedby="ps-ig-hint">
+<p class="bd-hint" id="ps-ig-hint">紹介ストーリーズで@メンションを付けるために使います。サイトには表示されません。</p></div>
 <div class="bd-field"><label class="bd-label" for="ps-email">連絡先メールアドレス<span class="opt">任意・非公開</span></label>
 <input type="email" id="ps-email" name="email" maxlength="254" autocomplete="email" inputmode="email">
 <p class="bd-hint">掲載についてご連絡することがある場合にだけ使います。公開はしません。</p></div>

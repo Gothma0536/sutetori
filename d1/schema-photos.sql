@@ -24,7 +24,9 @@ CREATE TABLE IF NOT EXISTS photos (
   fuel_kmpl   REAL,                                -- 実燃費 km/L（オーナー申告。3〜40、小数第1位）
   good_points TEXT,                                -- 良かった点（200字まで）
   bad_points  TEXT,                                -- 不満点（200字まで）
-  gear        TEXT                                 -- おすすめ用品（150字まで）
+  gear        TEXT,                                -- おすすめ用品（150字まで）
+  -- 2026-12-21 Instagramアカウント名（任意・非公開。サイトには出さない。本番D1には ALTER TABLE photos ADD COLUMN ig_username TEXT で追加済み）
+  ig_username TEXT                                 -- 半角英数字・ドット・アンダースコア1〜30字、先頭@なし。形式不正は NULL
 );
 CREATE INDEX IF NOT EXISTS idx_photos_status ON photos (status, approved_at DESC, id DESC);
 CREATE INDEX IF NOT EXISTS idx_photos_ip ON photos (ip_hash, created_at);
