@@ -133,7 +133,8 @@ async function submit(context) {
     if (f.key === "fuel_kmpl") continue;
     const v = clean(form.get(f.key), f.max + 50).replace(/\n{3,}/g, "\n\n");
     if (v.length > f.max) return fail(request, `${f.label}は${f.max}文字以内で書いてください。`);
-    extra[f.key] = v || null;
+    // ブラウザ自動入力でメールアドレス単体が入った任意項目は保存しない（公開欄への混入防止）
+    extra[f.key] = (!v || validEmail(v) || (email && v.toLowerCase() === email.toLowerCase())) ? null : v;
   }
   const fuel = parseFuel(form.get("fuel_kmpl"));
   if (Number.isNaN(fuel)) return fail(request, `実燃費は${PHOTO_FUEL.min}〜${PHOTO_FUEL.max}の数字（km/L）で書いてください（例: 15.2）。空欄でも送れます。`);
