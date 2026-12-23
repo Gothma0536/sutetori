@@ -24,8 +24,14 @@
   function photoSlot(slot, p) {
     var a = el("a", "hc hc-ph " + slot);
     a.href = base + "photos/";
-    var img = el("img");
-    img.src = "/photos/img/" + p.id + ".jpg";
+    // トリミングしない見せ方: 下に同じ写真をぼかして敷き（装飾・読み上げ対象外）、上に写真全体を contain で置く
+    var src = "/photos/img/" + p.id + ".jpg";
+    var bg = el("img", "hc-bg");
+    bg.src = src; bg.alt = ""; bg.setAttribute("aria-hidden", "true"); bg.decoding = "async";
+    if (slot !== "hc-main") bg.loading = "lazy";
+    a.appendChild(bg);
+    var img = el("img", "hc-fg");
+    img.src = src;
     img.alt = p.name + "さんの" + p.car;
     img.decoding = "async";
     if (slot === "hc-main") img.setAttribute("fetchpriority", "high"); else img.loading = "lazy";
