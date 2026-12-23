@@ -76,16 +76,20 @@ async function gallery(context, url) {
 }
 
 // ---------- 掲載中写真の一覧（トップのヒーロー用・2026-12-23） ----------
-// 返す項目は id・表示名・車種ラベル・都道府県だけ（メールアドレス・コメント・IP等は返さない）。status='public' のみ。
+// 返す項目は id・表示名・車種ラベル・都道府県・写真の幅と高さ（px）だけ（メールアドレス・コメント・IP等は返さない）。status='public' のみ。
+// 幅・高さ（2026-12-24 追加）はヒーローの枠を写真の縦横比どおりに割り付けるためのもの（値は受付時に画像本体から読んだ photos.width/height）
 // 画像のURLは /photos/img/<id>.jpg（拡張子が mime と違っても配信側は Content-Type を正しく返す）
 async function listJson(context) {
   const { env } = context;
   const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff" };
   if (!hasPhotos(env)) return new Response(JSON.stringify({ photos: [] }), { headers });
   const { results } = await env.DB.prepare(
-    "SELECT id, name, car, pref FROM photos WHERE status = 'public' ORDER BY approved_at DESC, id DESC LIMIT 100"
+    "SELECT id, name, car, pref, width, height FROM photos WHERE status = 'public' ORDER BY approved_at DESC, id DESC LIMIT 100"
   ).all();
-  const photos = (results || []).map((p) => ({ id: Number(p.id), name: String(p.name || ""), car: photoCarLabel(p.car), pref: String(p.pref || "") }));
+  const photos = (results || []).map((p) => ({
+    id: Number(p.id), name: String(p.name || ""), car: photoCarLabel(p.car), pref: String(p.pref || ""),
+    width: Number(p.width) || 0, height: Number(p.height) || 0,
+  }));
   return new Response(context.request.method === "HEAD" ? null : JSON.stringify({ photos }), { headers });
 }
 
