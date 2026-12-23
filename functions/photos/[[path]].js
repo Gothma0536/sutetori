@@ -7,7 +7,7 @@ import {
 } from "../_lib/core.js";
 import {
   PHOTO_CARS, PHOTO_PREFS, PHOTO_EXTRA, PHOTO_FUEL, PHOTO_LIMITS, hasPhotos, parseFuel, sniff, cleanJpeg, cleanPng, photoHoldFlags, photoNameError, validEmail,
-  photoRateCheck, photoCardHtml, photoFlashHtml,
+  photoRateCheck, photoCardHtml, photoFlashHtml, photoCarLabel,
 } from "../_lib/photos.js";
 
 export async function onRequest(context) {
@@ -24,6 +24,7 @@ export async function onRequest(context) {
       if (!url.pathname.endsWith("/")) return redirect("/photos/" + url.search, 308);
       return await gallery(context, url);
     }
+    if (parts.length === 2 && parts[1] === "list.json") return await listJson(context);
     if (parts.length === 3 && parts[1] === "img") return await image(context, parts[2]);
   } catch (e) {
     console.error("photos error", e && e.stack || e);
@@ -72,6 +73,20 @@ async function gallery(context, url) {
   html = fill(html, "formstate", "");
   if (page > 1) html = html.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,follow">');
   return htmlResponse(html);
+}
+
+// ---------- 掲載中写真の一覧（トップのヒーロー用・2026-12-23） ----------
+// 返す項目は id・表示名・車種ラベル・都道府県だけ（メールアドレス・コメント・IP等は返さない）。status='public' のみ。
+// 画像のURLは /photos/img/<id>.jpg（拡張子が mime と違っても配信側は Content-Type を正しく返す）
+async function listJson(context) {
+  const { env } = context;
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=60", "X-Content-Type-Options": "nosniff" };
+  if (!hasPhotos(env)) return new Response(JSON.stringify({ photos: [] }), { headers });
+  const { results } = await env.DB.prepare(
+    "SELECT id, name, car, pref FROM photos WHERE status = 'public' ORDER BY approved_at DESC, id DESC LIMIT 100"
+  ).all();
+  const photos = (results || []).map((p) => ({ id: Number(p.id), name: String(p.name || ""), car: photoCarLabel(p.car), pref: String(p.pref || "") }));
+  return new Response(context.request.method === "HEAD" ? null : JSON.stringify({ photos }), { headers });
 }
 
 // ---------- 画像の配信（承認済みのみ） ----------
