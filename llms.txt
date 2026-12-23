@@ -27,7 +27,7 @@
 - [ディーラー・整備工場一覧](https://sutetori.gothamvisuals.jp/dealers/): プジョー／シトロエン／フィアットの正規ディーラーと公式サービス拠点の一覧（各ブランド公式の掲載情報に基づく）
 - [リコール速報](https://sutetori.gothamvisuals.jp/recalls/): 3兄弟のリコール届出情報（2026年6月: コモンレール 1,001台／2026年10月: メーター表示 1,798台）
 - [中古購入チェックリスト](https://sutetori.gothamvisuals.jp/used-checklist/): 中古の3兄弟を買うときの確認ポイント
-- [給油記録テンプレ](https://sutetori.gothamvisuals.jp/fuel-log/): 燃費・維持費の記録テンプレートと開発中の記録アプリ
+- [給油記録テンプレ](https://sutetori.gothamvisuals.jp/fuel-log/): 給油のたびに4つ入力するだけで燃費・維持費を自動計算し、オイル交換・AdBlue補充・車検の目安も表示する無料のGoogleスプレッドシートテンプレート（コピーしてすぐ使える）
 - [このサイトについて](https://sutetori.gothamvisuals.jp/about/): 非公式サイトであること、免責、運営者情報
 - [ステトリ掲示板](https://sutetori.gothamvisuals.jp/board/): オーナー同士の掲示板（納車・購入の相談／警告灯・トラブルの相談／ふだんの使い方・雑談／ディーラー・整備工場の口コミ）。書き込みは投稿者個人の意見・体験
 - 店舗ごとの口コミ（https://sutetori.gothamvisuals.jp/dealers/<店舗ID>/）: ディーラー一覧の各店舗について、利用者が★評価つきの口コミを投稿できるページ
